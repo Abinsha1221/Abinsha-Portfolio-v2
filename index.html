@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abinsha N — AI/ML Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#020917;
+  --surface:#0a1628;
+  --surface2:#0f1e35;
+  --cyan:#22d3ee;
+  --cyan2:#0891b2;
+  --cyan-glow:rgba(34,211,238,0.12);
+  --text:#e2e8f0;
+  --muted:#64748b;
+  --border:rgba(34,211,238,0.15);
+  --font:'Space Grotesk',sans-serif;
+  --mono:'Fira Code',monospace;
+}
+
+html{
+  font-size:18px;
+  scroll-behavior:smooth;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font);
+}
+body{overflow-x:hidden}
+
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--cyan2);border-radius:3px}
+
+/* PROGRESS BAR */
+#progress{
+  position:fixed;top:0;left:0;height:3px;
+  background:linear-gradient(90deg,var(--cyan2),var(--cyan));
+  width:0%;z-index:1000;transition:width 0.1s linear;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 80px;
+  background:rgba(2,9,23,0.90);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-weight:700;font-size:22px;
+  color:var(--cyan);font-family:var(--mono);
+}
+.nav-links{display:flex;gap:48px}
+.nav-links a{
+  color:var(--muted);text-decoration:none;
+  font-size:14px;letter-spacing:0.12em;text-transform:uppercase;
+  transition:color 0.2s;position:relative;padding-bottom:5px;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:0;left:0;
+  width:0;height:1px;background:var(--cyan);transition:width 0.3s;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--cyan)}
+.nav-links a.active::after,.nav-links a:hover::after{width:100%}
+
+/* ── HERO ── */
+#hero{
+  height:100vh;min-height:700px;
+  display:flex;align-items:center;
+  padding:0 80px;
+  position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 55% 70% at 75% 45%,rgba(34,211,238,0.07) 0%,transparent 65%),
+    radial-gradient(ellipse 30% 40% at 12% 70%,rgba(8,145,178,0.05) 0%,transparent 60%);
+  pointer-events:none;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1.15fr 0.85fr;gap:80px;
+  width:100%;max-width:1440px;margin:0 auto;align-items:center;
+}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(34,211,238,0.08);border:1px solid rgba(34,211,238,0.22);
+  color:var(--cyan);font-size:12px;letter-spacing:0.16em;
+  text-transform:uppercase;padding:8px 18px;border-radius:24px;margin-bottom:28px;
+}
+.badge-dot{
+  width:7px;height:7px;background:var(--cyan);
+  border-radius:50%;animation:pulse 2s infinite;flex-shrink:0;
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.2}}
+
+h1{
+  font-size:72px;font-weight:700;line-height:1.05;
+  margin-bottom:24px;letter-spacing:-1px;
+}
+h1 span{color:var(--cyan)}
+
+.hero-p{
+  color:#94a3b8;font-size:19px;line-height:1.8;
+  margin-bottom:36px;max-width:560px;
+}
+.cta-row{display:flex;gap:16px;flex-wrap:wrap}
+
+.btn-primary{
+  background:var(--cyan);color:#020917;
+  padding:16px 32px;border-radius:12px;
+  font-weight:700;font-size:16px;
+  text-decoration:none;border:none;cursor:pointer;
+  transition:all 0.2s;display:inline-block;font-family:var(--font);
+}
+.btn-primary:hover{background:#67e8f9;transform:translateY(-2px)}
+
+.btn-outline{
+  background:transparent;color:var(--text);
+  padding:16px 32px;border-radius:12px;
+  font-weight:600;font-size:16px;
+  text-decoration:none;border:1.5px solid rgba(100,116,139,0.4);
+  cursor:pointer;transition:all 0.2s;display:inline-block;
+}
+.btn-outline:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-2px)}
+
+/* QUICK CARD */
+.quick-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:24px;padding:40px;
+}
+.quick-card h2{color:var(--cyan);font-size:22px;margin-bottom:28px;font-weight:600}
+.qc-row{margin-bottom:22px}
+.qc-row:last-child{margin-bottom:0}
+.qc-label{font-weight:600;font-size:15px;color:var(--text);margin-bottom:5px}
+.qc-value{color:#94a3b8;font-size:15px;line-height:1.6}
+
+/* ── SECTION LAYOUT ── */
+.section-wrap{
+  padding:100px 80px;
+  max-width:1440px;margin:0 auto;
+}
+.section-divider{
+  border:none;border-top:1px solid var(--border);
+  margin:0 80px;
+}
+.section-title{
+  font-size:48px;font-weight:700;
+  margin-bottom:8px;
+  position:relative;display:inline-block;letter-spacing:-0.5px;
+}
+.section-title::after{
+  content:'';position:absolute;bottom:-12px;left:0;
+  width:50px;height:3px;background:var(--cyan);border-radius:2px;
+}
+.section-hint{
+  color:var(--muted);font-size:14px;
+  margin-top:22px;margin-bottom:36px;font-family:var(--mono);
+}
+
+/* ── SKILLS ── */
+.skills-grid{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.skill-pill{
+  padding:14px 26px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;font-size:16px;color:#94a3b8;
+  cursor:pointer;transition:all 0.25s;user-select:none;font-family:var(--font);
+}
+.skill-pill:hover{
+  border-color:var(--cyan);color:var(--cyan);
+  background:var(--cyan-glow);transform:translateY(-3px);
+}
+.skill-pill.lit{border-color:var(--cyan);color:var(--cyan);background:var(--cyan-glow)}
+
+/* ── PROJECTS ── */
+.projects-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:28px;margin-top:36px;
+}
+.project-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:24px;padding:36px;cursor:pointer;
+  transition:all 0.3s;position:relative;overflow:hidden;
+}
+.project-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--cyan2),var(--cyan));
+  transform:scaleX(0);transition:transform 0.35s;transform-origin:left;
+}
+.project-card:hover::before,.project-card.expanded::before{transform:scaleX(1)}
+.project-card:hover{
+  border-color:rgba(34,211,238,0.35);transform:translateY(-5px);
+  box-shadow:0 20px 60px rgba(34,211,238,0.07);
+}
+.project-card.expanded{border-color:rgba(34,211,238,0.4)}
+.expand-icon{
+  position:absolute;top:28px;right:28px;
+  width:36px;height:36px;border:1px solid var(--border);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  transition:all 0.3s;color:var(--muted);font-size:22px;line-height:1;
+}
+.project-card.expanded .expand-icon{
+  background:var(--cyan);border-color:var(--cyan);
+  color:#020917;transform:rotate(45deg);
+}
+.project-title{
+  color:var(--cyan);font-size:20px;font-weight:600;
+  margin-bottom:14px;padding-right:48px;line-height:1.3;
+}
+.project-desc{
+  color:#94a3b8;font-size:16px;line-height:1.8;margin-bottom:20px;
+}
+.tech-tags{display:flex;flex-wrap:wrap;gap:10px}
+.tech-tag{
+  font-size:13px;background:var(--surface2);
+  padding:8px 16px;border-radius:8px;color:#94a3b8;
+}
+.project-extra{
+  overflow:hidden;max-height:0;transition:max-height 0.4s ease;
+  font-size:15px;line-height:1.75;color:#94a3b8;
+}
+.project-card.expanded .project-extra{
+  max-height:220px;margin-top:18px;
+  padding-top:18px;border-top:1px solid var(--border);
+}
+
+/* ── TIMELINE ── */
+.timeline{position:relative;padding-left:44px;margin-top:36px}
+.timeline::before{
+  content:'';position:absolute;left:0;top:12px;bottom:12px;
+  width:1px;background:linear-gradient(to bottom,var(--cyan2),transparent);
+}
+.timeline-item{
+  position:relative;margin-bottom:28px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;padding:32px 32px 32px 36px;
+  transition:all 0.3s;
+}
+.timeline-item::before{
+  content:'';position:absolute;left:-51px;top:36px;
+  width:14px;height:14px;background:var(--cyan);
+  border-radius:50%;border:3px solid var(--bg);
+  box-shadow:0 0 14px var(--cyan);
+}
+.timeline-item:hover{border-color:rgba(34,211,238,0.35);transform:translateX(6px)}
+.timeline-item h3{color:var(--cyan);font-size:20px;font-weight:600;margin-bottom:6px}
+.timeline-item .date{
+  color:var(--muted);font-size:13px;
+  margin-bottom:14px;font-family:var(--mono);
+}
+.timeline-item p{color:#94a3b8;font-size:16px;line-height:1.75}
+
+/* ── CONTACT ── */
+#contact .section-wrap{text-align:center}
+#contact .section-title{display:block}
+#contact .section-title::after{left:50%;transform:translateX(-50%)}
+.contact-desc{
+  color:#94a3b8;font-size:18px;line-height:1.8;
+  max-width:640px;margin:32px auto 40px;
+}
+.contact-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+
+/* ── FOOTER ── */
+footer{
+  text-align:center;padding:32px 16px;
+  color:var(--muted);font-size:14px;
+  border-top:1px solid var(--border);font-family:var(--mono);
+}
+
+/* ── REVEAL ANIMATION ── */
+.reveal{opacity:0;transform:translateY(32px);transition:all 0.65s cubic-bezier(.4,0,.2,1)}
+.reveal.visible{opacity:1;transform:none}
+
+/* ── CUSTOM CURSOR ── */
+.cursor{
+  width:10px;height:10px;background:var(--cyan);
+  border-radius:50%;position:fixed;pointer-events:none;
+  z-index:9999;mix-blend-mode:difference;
+}
+.cursor-ring{
+  width:34px;height:34px;
+  border:1.5px solid rgba(34,211,238,0.45);
+  border-radius:50%;position:fixed;pointer-events:none;z-index:9998;
+  transition:width 0.2s,height 0.2s,opacity 0.2s;
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){
+  nav{padding:18px 40px}
+  .nav-links{gap:32px}
+  #hero{padding:0 40px}
+  .hero-inner{gap:48px}
+  h1{font-size:56px}
+  .section-wrap{padding:80px 40px}
+  .section-divider{margin:0 40px}
+}
+@media(max-width:768px){
+  nav{padding:16px 24px}
+  .nav-links{gap:20px}
+  .nav-links a{font-size:12px}
+  #hero{height:auto;padding:110px 24px 60px}
+  .hero-inner{grid-template-columns:1fr;gap:40px}
+  h1{font-size:42px}
+  .projects-grid{grid-template-columns:1fr}
+  .section-wrap{padding:60px 24px}
+  .section-divider{margin:0 24px}
+  .section-title{font-size:36px}
+  .timeline{padding-left:32px}
+  .timeline-item::before{left:-39px}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="curRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">abinsha.dev</div>
+  <div class="nav-links">
+    <a href="#hero"        data-section="hero">Home</a>
+    <a href="#skills"      data-section="skills">Skills</a>
+    <a href="#projects"    data-section="projects">Projects</a>
+    <a href="#internships" data-section="internships">Experience</a>
+    <a href="#contact"     data-section="contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="reveal">
+      <div class="badge"><span class="badge-dot"></span>AI/ML Portfolio</div>
+      <h1>Hi, I'm <span id="typed-name"></span></h1>
+      <p class="hero-p">
+        Final-year Computer Science (AI &amp; ML) student passionate about
+        Deep Learning, Computer Vision, and real-world AI applications.
+        Experienced in building end-to-end AI systems using Python,
+        TensorFlow, OpenCV, and Flask.
+      </p>
+      <div class="cta-row">
+        <a href="mailto:abinsha1221@gmail.com" class="btn-primary">Contact Me</a>
+        <a href="https://github.com/Abinsha1221" target="_blank" class="btn-outline">GitHub ↗</a>
+      </div>
+    </div>
+
+    <div class="quick-card reveal">
+      <h2>Quick Overview</h2>
+      <div class="qc-row">
+        <div class="qc-label">Education</div>
+        <div class="qc-value">B.Tech CSE (AI &amp; ML)<br>College of Engineering Attingal</div>
+      </div>
+      <div class="qc-row">
+        <div class="qc-label">Interests</div>
+        <div class="qc-value">Deep Learning, Computer Vision, AI Systems</div>
+      </div>
+      <div class="qc-row">
+        <div class="qc-label">Technologies</div>
+        <div class="qc-value">Python, TensorFlow, OpenCV, Flask, MediaPipe</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-wrap reveal">
+    <h2 class="section-title">Technical Skills</h2>
+    <p class="section-hint">// hover or click to highlight</p>
+    <div class="skills-grid" id="skillsGrid"></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-wrap reveal">
+    <h2 class="section-title">Projects</h2>
+    <p class="section-hint">// click a card to expand details</p>
+    <div class="projects-grid" id="projectsGrid"></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- INTERNSHIPS -->
+<section id="internships">
+  <div class="section-wrap reveal">
+    <h2 class="section-title">Internships</h2>
+    <div class="timeline" id="timeline"></div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-wrap reveal">
+    <h2 class="section-title">Let's Connect</h2>
+    <p class="contact-desc">
+      I'm actively looking for opportunities in AI/ML, Deep Learning,
+      and Software Development where I can contribute, learn, and grow.
+    </p>
+    <div class="contact-links">
+      <a href="mailto:abinsha1221@gmail.com" class="btn-primary">abinsha1221@gmail.com</a>
+      <a href="https://linkedin.com/in/abinsha-n-0840a9255" target="_blank" class="btn-outline">LinkedIn Profile ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>Built with care &nbsp;·&nbsp; Abinsha N &nbsp;·&nbsp; 2026</footer>
+
+<script>
+const skills = [
+  "Python","TensorFlow","Keras","OpenCV","MediaPipe",
+  "Flask","Machine Learning","Deep Learning","Git","HTML/CSS","JavaScript"
+];
+const projects = [
+  {
+    title:"Gait-Based Biometric Authentication System",
+    desc:"Developed a biometric authentication system using human gait patterns and pose estimation for non-intrusive user authentication.",
+    tech:["Python","Deep Learning","MediaPipe","Computer Vision"],
+    extra:"Extracts 33 body keypoints via pose estimation, normalises them into positive/negative pairs, and feeds a Siamese network for biometric verification. Backend built with Flask and TensorFlow."
+  },
+  {
+    title:"Deepfake Detection System",
+    desc:"Built a real-time deepfake detection web application using EfficientNetB4, OpenCV, and Flask for image and video analysis.",
+    tech:["EfficientNetB4","OpenCV","Flask","TensorFlow"],
+    extra:"Analyses facial regions frame-by-frame using a fine-tuned EfficientNetB4 model. Achieves high precision through multi-frame aggregation with a Flask-powered web interface for live demos."
+  }
+];
+const internships = [
+  {
+    title:"AI Intern — Teachnook",
+    date:"Mar 2023 – Apr 2023",
+    desc:"Worked on AI-based problem-solving tasks and gained exposure to machine learning workflows."
+  },
+  {
+    title:"Robotics with AI Intern — Genzee Technologies LLP",
+    date:"Jun 2024 – Jul 2024",
+    desc:"Completed hands-on training in robotics and AI concepts with exposure to practical applications of automation and intelligent systems."
+  }
+];
+
+/* Render skills */
+const sg = document.getElementById('skillsGrid');
+skills.forEach(s => {
+  const d = document.createElement('div');
+  d.className='skill-pill'; d.textContent=s;
+  d.addEventListener('click',()=>d.classList.toggle('lit'));
+  sg.appendChild(d);
+});
+
+/* Render projects */
+const pg = document.getElementById('projectsGrid');
+projects.forEach(p => {
+  const card = document.createElement('div');
+  card.className='project-card';
+  card.innerHTML=`
+    <div class="expand-icon">+</div>
+    <div class="project-title">${p.title}</div>
+    <p class="project-desc">${p.desc}</p>
+    <div class="tech-tags">${p.tech.map(t=>`<span class="tech-tag">${t}</span>`).join('')}</div>
+    <div class="project-extra">${p.extra}</div>
+  `;
+  card.addEventListener('click',()=>card.classList.toggle('expanded'));
+  pg.appendChild(card);
+});
+
+/* Render timeline */
+const tl = document.getElementById('timeline');
+internships.forEach(i => {
+  const d = document.createElement('div');
+  d.className='timeline-item';
+  d.innerHTML=`<h3>${i.title}</h3><div class="date">${i.date}</div><p>${i.desc}</p>`;
+  tl.appendChild(d);
+});
+
+/* Scroll progress */
+window.addEventListener('scroll',()=>{
+  const pct=(window.scrollY/(document.body.scrollHeight-window.innerHeight))*100;
+  document.getElementById('progress').style.width=pct+'%';
+});
+
+/* Reveal on scroll */
+const reveals=document.querySelectorAll('.reveal');
+const revObs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('visible'),i*80);
+      revObs.unobserve(e.target);
+    }
+  });
+},{threshold:0.06});
+reveals.forEach(r=>revObs.observe(r));
+
+/* Active nav */
+const sections=document.querySelectorAll('section[id]');
+const navLinks=document.querySelectorAll('.nav-links a');
+const navObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting)
+      navLinks.forEach(a=>a.classList.toggle('active',a.dataset.section===e.target.id));
+  });
+},{threshold:0.3});
+sections.forEach(s=>navObs.observe(s));
+
+/* Custom cursor */
+const cur=document.getElementById('cur');
+const ring=document.getElementById('curRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cur.style.left=(mx-5)+'px';cur.style.top=(my-5)+'px';
+});
+(function animRing(){
+  rx+=(mx-rx-17)*0.12;ry+=(my-ry-17)*0.12;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+})();
+document.querySelectorAll('a,button,.skill-pill,.project-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.width='50px';ring.style.height='50px';ring.style.opacity='0.5';});
+  el.addEventListener('mouseleave',()=>{ring.style.width='34px';ring.style.height='34px';ring.style.opacity='1';});
+});
+
+/* Typing effect */
+const nameEl=document.getElementById('typed-name');
+const name="Abinsha";
+let ci=0;
+nameEl.style.borderRight='3px solid #22d3ee';
+function type(){if(ci<name.length){nameEl.textContent+=name[ci++];setTimeout(type,90);}else{nameEl.style.borderRight='none';}}
+setTimeout(type,700);
+</script>
+</body>
+</html>
